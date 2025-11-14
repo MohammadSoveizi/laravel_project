@@ -1,12 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'نمایش جزئیات وظیفه')
+@section('title', 'Task Details')
 
 @section('content')
-    <p><strong>شناسه:</strong> {{ $task->id }}</p>
-    <p><strong>عنوان:</strong> {{ $task->title }}</p>
-    <p><strong>توضیحات:</strong> {{ $task->description ?? 'ندارد' }}</p>
-    <p><strong>وضعیت:</strong> {{ $task->is_completed ? 'انجام شده' : 'در انتظار انجام' }}</p>
+    <h2>{{ $task->title }}</h2>
+    <p>Status: {{ $task->is_completed ? 'Completed' : 'Pending' }}</p>
 
-    <a href="{{ route('tasks.index') }}" class="btn-secondary">بازگشت</a>
+    <a href="{{ route('tasks.edit', $task->id) }}" class="btn-secondary">Edit</a>
+    <a href="{{ route('tasks.index') }}" class="btn-primary">Back to List</a>
 @endsection
